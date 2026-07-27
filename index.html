@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sổ tay: Giữ đầu lạnh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink:#15181d;
+    --ink-soft:#1c2027;
+    --card:#1f242b;
+    --paper:#eae7dd;
+    --paper-dim:#9a998f;
+    --steel:#5c7d8c;
+    --steel-bright:#93bccb;
+    --amber:#c4914a;
+    --rule:#2e333a;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px; margin:0 auto; padding:0 18px 100px;}
+
+  /* ---------- STICKY QUICK NAV ---------- */
+  .quicknav{
+    position:sticky; top:0; z-index:20;
+    background:rgba(21,24,29,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+    padding:10px 0;
+    margin:0 -18px 0;
+  }
+  .quicknav-scroll{
+    display:flex; gap:8px;
+    overflow-x:auto;
+    padding:0 18px;
+    scrollbar-width:none;
+  }
+  .quicknav-scroll::-webkit-scrollbar{display:none;}
+  .quicknav a{
+    flex-shrink:0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--steel-bright);
+    text-decoration:none;
+    border:1px solid var(--rule);
+    padding:7px 12px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .quicknav a:active{background:var(--amber); color:var(--ink); border-color:var(--amber);}
+
+  /* ---------- HEADER ---------- */
+  header{padding:28px 0 24px;}
+  .file-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--steel-bright);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:flex; gap:10px; align-items:center;
+  }
+  .file-tag::before{content:''; width:7px; height:7px; background:var(--amber); border-radius:50%; flex-shrink:0;}
+  h1{
+    font-family:'Newsreader', serif;
+    font-weight:700;
+    font-size:2.3rem;
+    line-height:1.08;
+    margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{font-size:15px; color:var(--paper-dim); font-style:italic; font-family:'Newsreader', serif;}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:34px 0; border-top:1px solid var(--rule); scroll-margin-top:60px;}
+  .sec-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--amber);
+    letter-spacing:0.1em; text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  h2{font-family:'Newsreader', serif; font-weight:600; font-size:1.4rem; margin:0 0 14px;}
+  p{margin:0 0 14px; color:#cfd0d3; font-size:15px;}
+  .lede{font-size:16px; color:var(--paper);}
+
+  .principle{
+    border-left:2px solid var(--amber);
+    padding:4px 0 4px 16px;
+    margin:18px 0;
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:1.05rem;
+  }
+
+  /* ---------- 3-SECOND DIAL ---------- */
+  .dial-wrap{display:flex; justify-content:center; margin:20px 0 24px;}
+  .dial-steps{display:flex; flex-direction:column; gap:0;}
+  .dial-step{
+    display:flex; gap:12px;
+    padding:12px 4px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .dial-step:last-child{border-bottom:none;}
+  .dial-num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--steel-bright);
+    font-size:12px;
+    flex-shrink:0;
+    padding-top:2px;
+    width:20px;
+  }
+  .dial-text{color:#cfd0d3; font-size:14.5px;}
+  .dial-text b{color:var(--paper);}
+
+  .callout{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:16px 16px;
+    margin:16px 0;
+    font-size:14.5px;
+  }
+  .callout .k{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--amber); font-size:10.5px;
+    letter-spacing:0.08em; text-transform:uppercase;
+    display:block; margin-bottom:7px;
+  }
+
+  /* ---------- CARD LIST (replaces tables — mobile first) ---------- */
+  .cardlist{display:flex; flex-direction:column; gap:10px; margin:16px 0;}
+  .cl-item{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:14px 15px;
+  }
+  .cl-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--steel-bright);
+    margin-bottom:6px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .cl-body{font-size:14.5px; color:#d8d9db;}
+  .cl-body i{color:var(--amber); font-style:normal; font-weight:500;}
+
+  /* two-column compare card (im lặng / hỏi, tránh / thay bằng) */
+  .compare{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin:16px 0;
+  }
+  .compare-col h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:0.05em;
+    margin:0 0 8px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--rule);
+  }
+  .compare-col.no h3{color:#a06a5a;}
+  .compare-col.yes h3{color:var(--amber);}
+  .compare-item{
+    font-size:13.5px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--rule);
+    color:#cfd0d3;
+  }
+  .compare-item:last-child{border-bottom:none;}
+
+  .swap-item{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:12px 14px;
+    margin-bottom:8px;
+  }
+  .swap-old{
+    font-size:13.5px;
+    color:#a06a5a;
+    text-decoration:line-through;
+    margin-bottom:5px;
+  }
+  .swap-new{
+    font-size:14px;
+    color:var(--amber);
+  }
+  .swap-new::before{content:'→ '; color:var(--paper-dim);}
+
+  /* ---------- JOURNAL ---------- */
+  .journal{border:1px solid var(--rule); border-radius:6px; padding:16px; margin-top:16px;}
+  .journal-q{font-size:14px; color:#d8d9db; margin-bottom:6px; display:block;}
+  .journal textarea{
+    width:100%;
+    background:var(--ink-soft);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:15px;
+    padding:10px 12px;
+    resize:vertical;
+    min-height:44px;
+    margin-bottom:14px;
+  }
+  .journal textarea:focus{outline:none; border-color:var(--steel-bright);}
+  .journal-check{
+    display:flex; gap:10px; align-items:center;
+    padding-top:6px;
+  }
+  .journal-check input[type=checkbox]{
+    appearance:none;
+    width:22px; height:22px;
+    border:1px solid var(--steel-bright);
+    border-radius:4px;
+    flex-shrink:0;
+  }
+  .journal-check input[type=checkbox]:checked{background:var(--amber); border-color:var(--amber);}
+  .journal-check label{font-size:14px; color:#d8d9db;}
+
+  /* ---------- 7-DAY TRACKER ---------- */
+  .tracker{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin:18px 0;}
+  .day{
+    aspect-ratio:1;
+    border:1px solid var(--rule);
+    border-radius:6px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; color:var(--paper-dim);
+  }
+  .day span{font-size:16px; color:var(--paper); margin-bottom:2px; font-family:'Newsreader',serif; font-weight:600;}
+  .day.done{background:var(--amber); border-color:var(--amber);}
+  .day.done span, .day.done{color:var(--ink);}
+
+  footer{
+    padding:32px 0 8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.05em;
+    color:var(--paper-dim);
+    text-align:center;
+  }
+
+  @media (min-width:600px){
+    body{font-size:16px;}
+    h1{font-size:2.8rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="quicknav">
+  <div class="quicknav-scroll">
+    <a href="#nguyen-tac">Nguyên tắc</a>
+    <a href="#3giay">3 giây</a>
+    <a href="#thang">Thang phản ứng</a>
+    <a href="#vp">Văn phòng</a>
+    <a href="#loi-noi">Lời nói</a>
+    <a href="#nhat-ky">Nhật ký</a>
+    <a href="#tracker">7 ngày</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="file-tag">Không cần hoàn hảo — chỉ cần vững</div>
+    <h1>Sổ tay<br>giữ đầu lạnh</h1>
+    <p class="subtitle">Mở lại bất cứ lúc nào cần — không phải đọc một lần rồi quên.</p>
+  </header>
+
+  <section id="nguyen-tac">
+    <div class="sec-label">00 — Nguyên tắc gốc</div>
+    <h2>Phản ứng là lựa chọn</h2>
+    <p class="lede">Cơn giận trong 1–2 giây đầu là phản xạ — không tránh được. Cái kiểm soát được là <b>hành động sau đó</b>.</p>
+    <div class="principle">"Không cần không giận. Chỉ cần không để cơn giận điều khiển miệng và tay mình."</div>
+  </section>
+
+  <section id="3giay">
+    <div class="sec-label">01 — Giao thức chính</div>
+    <h2>Quy tắc 3 giây</h2>
+    <p>Dùng cho mọi tình huống bị khiêu khích hoặc muốn buột miệng. Dừng lại trước khi hành động.</p>
+
+    <div class="dial-wrap">
+      <svg width="120" height="120" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="70" cy="70" r="62" fill="none" stroke="#2e333a" stroke-width="6"/>
+        <circle cx="70" cy="70" r="62" fill="none" stroke="#c4914a" stroke-width="6"
+          stroke-dasharray="389" stroke-dashoffset="130" stroke-linecap="round"
+          transform="rotate(-90 70 70)"/>
+        <text x="70" y="64" text-anchor="middle" font-family="Newsreader, serif" font-size="36" font-weight="700" fill="#eae7dd">3</text>
+        <text x="70" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1" fill="#93bccb">GIÂY</text>
+      </svg>
+    </div>
+
+    <div class="dial-steps">
+      <div class="dial-step">
+        <div class="dial-num">01</div>
+        <div class="dial-text"><b>Nhận ra</b> — cảm xúc vừa bật lên trong đầu.</div>
+      </div>
+      <div class="dial-step">
+        <div class="dial-num">02</div>
+        <div class="dial-text"><b>Tự hỏi</b> — "Điều này giúp ích gì, hay chỉ thỏa cảm xúc nhất thời?"</div>
+      </div>
+      <div class="dial-step">
+        <div class="dial-num">03</div>
+        <div class="dial-text"><b>Quyết định</b> — nói (đã chỉnh) hoặc im lặng.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="k">Ghi nhớ</span>
+      Lặp lại hàng trăm lần để thành phản xạ — như tập lái xe, lúc đầu phải nhớ từng bước, sau tay chân tự làm.
+    </div>
+  </section>
+
+  <section id="thang">
+    <div class="sec-label">02 — Thang phản ứng</div>
+    <h2>Theo từng tình huống</h2>
+    <div class="cardlist">
+      <div class="cl-item">
+        <div class="cl-tag">▸ Bị chê bai, mỉa mai</div>
+        <div class="cl-body">Im lặng, nhìn thẳng, không né tránh ánh mắt.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-tag">▸ Bị chửi vô cớ</div>
+        <div class="cl-body">1 câu: <i>"Tôi không nói chuyện khi bị xúc phạm"</i> — rồi im, giữ khoảng cách an toàn.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-tag">▸ Bị khiêu khích để nổi nóng</div>
+        <div class="cl-body">Hỏi ngược: <i>"Bạn muốn gì ở câu nói đó?"</i> — đẩy bóng về phía họ.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-tag">▸ Đồ vật bị làm hỏng</div>
+        <div class="cl-body">Nhìn vào đồ trước, không nhìn mặt người. Hỏi "cố ý hay vô ý?" trước khi phản ứng.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-tag">▸ Cảm thấy sắp bùng nổ</div>
+        <div class="cl-body">Rời khỏi hiện trường 5–10 phút, không giải thích dài dòng.</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-tag">▸ Bị đe dọa an toàn thân thể</div>
+        <div class="cl-body">Không phải bài luyện bình tĩnh nữa — ưu tiên rời đi / tìm người giúp. Không "hèn" khi chọn an toàn.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vp">
+    <div class="sec-label">03 — Môi trường văn phòng</div>
+    <h2>Khi nào im, khi nào hỏi</h2>
+    <p>Ranh giới không nằm ở "hỏi hay không" — mà ở <b>hỏi cái gì, hỏi ai, để làm gì</b>.</p>
+
+    <div class="compare">
+      <div class="compare-col no">
+        <h3>Ngồi im</h3>
+        <div class="compare-item">Việc đã có người phụ trách, không liên quan</div>
+        <div class="compare-item">Đang có mâu thuẫn giữa người khác</div>
+        <div class="compare-item">Sếp đang deadline gấp, họp căng</div>
+        <div class="compare-item">Câu hỏi tự tra được (email, tài liệu chung)</div>
+      </div>
+      <div class="compare-col yes">
+        <h3>Phải hỏi</h3>
+        <div class="compare-item">Việc giao trực tiếp mà chưa rõ yêu cầu</div>
+        <div class="compare-item">Vừa xong việc, chưa có việc tiếp theo</div>
+        <div class="compare-item">Phát hiện rủi ro việc chung</div>
+        <div class="compare-item">Deadline gần mà thiếu thông tin</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="k">Công thức hỏi an toàn</span>
+      "Em thấy [quan sát cụ thể] — không biết có cần em hỗ trợ phần nào không?"
+    </div>
+    <div class="callout">
+      <span class="k">Tránh bị coi "ngồi chơi"</span>
+      Chủ động báo trước: <i>"Em xong phần A rồi, đang chuyển sang B, dự kiến xong lúc [giờ]."</i>
+    </div>
+  </section>
+
+  <section id="loi-noi">
+    <div class="sec-label">04 — Lời nói cần tránh</div>
+    <h2>Câu dễ gây phiền → câu thay thế</h2>
+    <div class="swap-item">
+      <div class="swap-old">"Đã bảo rồi"</div>
+      <div class="swap-new">"Ừ, cái này hơi rắc rối nhỉ, giờ mình xử lý sao?"</div>
+    </div>
+    <div class="swap-item">
+      <div class="swap-old">"Chắc chắn là..."</div>
+      <div class="swap-new">"Mình nghĩ là..." / "Theo mình thấy thì..."</div>
+    </div>
+    <div class="swap-item">
+      <div class="swap-old">"Tôi nói rồi mà"</div>
+      <div class="swap-new">(im lặng) hoặc "Chuyện qua rồi, giờ tính tiếp thế nào?"</div>
+    </div>
+    <p style="font-size:13.5px; color:var(--paper-dim);">Mẹo: thay câu <i style="color:var(--amber); font-style:normal;">khẳng định</i> bằng câu <i style="color:var(--amber); font-style:normal;">hỏi</i> — nghe mềm hơn dù nội dung giống nhau.</p>
+  </section>
+
+  <section id="nhat-ky">
+    <div class="sec-label">05 — Kỷ luật hằng ngày</div>
+    <h2>Nhật ký tối — 3 dòng</h2>
+    <div class="journal">
+      <span class="journal-q">1. Hôm nay có tình huống nào mình bị khiêu khích?</span>
+      <textarea rows="1" placeholder="Viết ngắn gọn..."></textarea>
+      <span class="journal-q">2. Mình đã phản ứng thế nào?</span>
+      <textarea rows="1" placeholder="Viết ngắn gọn..."></textarea>
+      <span class="journal-q">3. Nếu làm lại, mình sẽ làm khác gì?</span>
+      <textarea rows="1" placeholder="Viết ngắn gọn..."></textarea>
+      <div class="journal-check">
+        <input type="checkbox" id="c1">
+        <label for="c1">Có lỡ nói câu nào trong danh sách cấm không?</label>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--paper-dim); margin-top:10px;">* Trang không lưu dữ liệu khi đóng — dùng để viết tay hoặc chép sang ghi chú riêng.</p>
+  </section>
+
+  <section id="tracker">
+    <div class="sec-label">06 — Mốc kiểm tra</div>
+    <h2>7 ngày đầu</h2>
+    <p>Bấm vào ngày đã giữ được quy tắc 3 giây. Dưới 70% không phải thất bại — là dấu hiệu cần siết lại kỷ luật, không phải bỏ cuộc.</p>
+    <div class="tracker" id="tracker-grid">
+      <div class="day" data-d="1"><span>1</span>T2</div>
+      <div class="day" data-d="2"><span>2</span>T3</div>
+      <div class="day" data-d="3"><span>3</span>T4</div>
+      <div class="day" data-d="4"><span>4</span>T5</div>
+      <div class="day" data-d="5"><span>5</span>T6</div>
+      <div class="day" data-d="6"><span>6</span>T7</div>
+      <div class="day" data-d="7"><span>7</span>CN</div>
+    </div>
+  </section>
+
+  <footer>GIỮ ĐẦU LẠNH · XỬ LÝ KHÔN KHÉO · KHÔNG CẦN HOÀN HẢO</footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.day').forEach(el=>{
+    el.addEventListener('click', ()=> el.classList.toggle('done'));
+  });
+  document.querySelectorAll('.journal textarea').forEach(t=>{
+    t.addEventListener('input', function(){
+      this.style.height = 'auto';
+      this.style.height = this.scrollHeight + 'px';
+    });
+  });
+</script>
+
+</body>
+</html>
